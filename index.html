@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101611" />
+  <title>Street Legends — India</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Street Legends driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SL</span><div><strong>STREET<span>LEGENDS</span></strong><small>INDIA · OPEN ROADS</small></div></div>
+      <div class="district"><i></i><div><small>YOU ARE IN</small><strong id="district-name">PUNE · OLD CITY</strong></div></div>
+      <div class="wallet"><span class="coin">₹</span><div><small>WALLET</small><strong id="cash">₹ 2,450</strong></div></div>
+    </header>
+    <section class="mission-card" id="mission-card">
+      <div class="mission-kicker"><span class="pulse"></span> STREET RUN · ACTIVE</div>
+      <div class="mission-title" id="mission-title">The Grand Circuit</div>
+      <div class="mission-copy" id="mission-copy">Follow the route markers. Keep it clean, legend.</div>
+      <div class="mission-progress"><div class="progress-track"><i id="progress-fill"></i></div><b id="progress-text">01 <span>/ 09</span></b></div>
+      <div class="next-marker"><span class="marker-icon">↗</span><div><small>NEXT CHECKPOINT</small><strong id="checkpoint-distance">320 m</strong></div><span class="gps">GPS</span></div>
+    </section>
+    <div class="top-right">
+      <div class="map-card"><canvas id="minimap" width="220" height="160"></canvas><div class="map-label">WESTERN INDIA <span>● LIVE</span></div></div>
+      <div class="weather"><span class="sun-icon">☀</span><div><strong>29°</strong><small>GOLDEN HOUR</small></div><span class="weather-divider"></span><div><strong id="clock">17:42</strong><small>LOCAL TIME</small></div></div>
+    </div>
+    <section class="speed-card">
+      <div class="speed-head"><span id="vehicle-label">SPORT HATCH</span><span class="drive-tag" id="drive-tag">RWD</span></div>
+      <div class="speed-line"><div class="speed-number" id="speed">000</div><div class="speed-unit">KM/H</div><div class="gear"><small>GEAR</small><b id="gear">N</b></div></div>
+      <div class="speed-meter"><i id="speed-fill"></i><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="status-row"><span><i class="status-dot"></i> ENGINE <b id="engine-status">100%</b></span><span>GRIP <b id="grip-status">HIGH</b></span></div>
+      <div class="nitro-row"><span>N<em>2</em>O</span><div class="nitro-track"><i id="nitro-fill"></i></div><small id="nitro-text">FULL</small></div>
+    </section>
+    <section class="actions">
+      <button class="action-button" id="vehicle-button"><span class="action-icon">↻</span><span><b>SWAP RIDE</b><small>Q / E</small></span></button>
+      <button class="action-button" id="garage-button"><span class="action-icon">⚙</span><span><b>GARAGE</b><small>PAINT · REPAIR</small></span></button>
+      <button class="action-button" id="map-button"><span class="action-icon">⌖</span><span><b>WORLD MAP</b><small>M</small></span></button>
+    </section>
+    <div class="toast" id="toast"></div>
+    <div class="map-overlay" id="map-overlay"><div class="map-window"><button class="close-button" id="close-map">×</button><small>STREET LEGENDS · WESTERN INDIA</small><h2>Three districts. One road.</h2><canvas id="bigmap" width="720" height="420"></canvas><div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-route"></i> GRAND CIRCUIT</span><span>⌖ CHECKPOINT</span></div></div></div>
+    <div class="garage-overlay" id="garage-overlay"><div class="garage-window"><button class="close-button" id="close-garage">×</button><small>YOUR WORKSHOP · PUNE</small><h2>Make it yours.</h2><p>Dial in your ride before you hit the road.</p><div class="garage-vehicle"><span id="garage-emoji">🏎</span><div><b id="garage-name">MONSOON GT</b><small id="garage-spec">SPORT HATCH · RWD</small></div><span class="garage-price">OWNED</span></div><div class="paint-label">BODY FINISH <span>FREE</span></div><div class="swatches"><button class="swatch active" data-color="#ed5d39" style="--swatch:#ed5d39" aria-label="Coral red"></button><button class="swatch" data-color="#25b9a2" style="--swatch:#25b9a2" aria-label="Teal"></button><button class="swatch" data-color="#f2bd47" style="--swatch:#f2bd47" aria-label="Saffron"></button><button class="swatch" data-color="#677ee8" style="--swatch:#677ee8" aria-label="Indigo"></button><button class="swatch" data-color="#e8e5d7" style="--swatch:#e8e5d7" aria-label="Pearl"></button></div><button class="repair-button" id="repair-button"><span>✦</span> FULL SERVICE <b id="repair-cost">₹ 250</b></button><div class="garage-hint">CHANGE VEHICLE WITH <b>Q</b> OR <b>E</b> WHILE IN THE WORLD</div></div></div>
+    <div class="start-screen" id="start-screen"><div class="start-copy"><div class="start-brand"><span>SL</span> ORIGINAL STREET SERIES</div><h1>OWN THE<br/><em>OPEN ROAD.</em></h1><p>From Pune's neon lanes to the Konkan coast.<br/>The Western Ghats are yours to explore.</p><button id="start-button">START YOUR ENGINE <span>→</span></button><div class="start-hint">W A S D <i>DRIVE</i> &nbsp;·&nbsp; SPACE <i>BOOST</i> &nbsp;·&nbsp; Q / E <i>SWAP RIDE</i></div></div><div class="start-bottom"><span>01 — 03 <i>REGIONS</i></span><span>MADE FOR THE LONG WAY HOME</span><span>● &nbsp; SYSTEMS READY</span></div></div>
+    <div class="touch-controls" id="touch-controls"><button data-control="left">◀</button><button data-control="right">▶</button><button data-control="brake">BRAKE</button><button data-control="throttle">GAS</button><button data-control="boost">N₂O</button></div>
+    <div class="keyboard-hint"><span>WASD</span> DRIVE <i></i> <span>SPACE</span> BOOST <i></i> <span>Q / E</span> CHANGE RIDE</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
